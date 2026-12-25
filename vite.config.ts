@@ -1,5 +1,14 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// Relative base: works at /photo/ on GitHub Pages and on any other host.
-export default defineConfig({ base: './', plugins: [react()], build: { chunkSizeWarningLimit: 900 } })
+// One entry per tool: photo/index.html is served at /tools/photo/.
+const tools = ['photo']
+
+export default defineConfig({
+  base: './',
+  plugins: [react()],
+  build: {
+    chunkSizeWarningLimit: 900,
+    rolldownOptions: { input: ['index.html', ...tools.map(t => `${t}/index.html`)] },
+  },
+})
