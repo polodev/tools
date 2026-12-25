@@ -1,5 +1,6 @@
-import { BringToFront, ChevronDown, ClipboardPaste, Copy, CopyPlus, Download, FolderOpen, ImageUp, Maximize, Minus, Plus, Redo2, SendToBack, Trash2, Undo2 } from 'lucide-react'
+import { BringToFront, ChevronDown, ChevronRight, ClipboardPaste, Copy, CopyPlus, Download, FolderOpen, ImageUp, Maximize, Minus, Plus, Redo2, Search, SendToBack, Trash2, Undo2 } from 'lucide-react'
 import { Fragment, useEffect, useRef, useState } from 'react'
+import { Palette, cmdK, openPalette, visited } from '../../../app/src/nav'
 import { editor } from '../core/editor'
 import type { Format } from '../core/files'
 import { set, useStore } from '../core/store'
@@ -14,6 +15,7 @@ const choose = () => pickFile(f => receive(f, f.name))
 export function App() {
   const host = useRef<HTMLDivElement>(null)
   const open = useStore(s => s.open), toast = useStore(s => s.toast)
+  useEffect(() => visited('photo-editor'), [])
   useEffect(() => {
     const unmount = editor.mount(host.current!), unbind = bindInput()
     return () => { unbind(); unmount() }
@@ -29,6 +31,7 @@ export function App() {
       </main>
       {open && <Side />}
       <Incoming />
+      <Palette />
       <div className="toasts" role="status">{toast && <div key={toast.id} className={toast.bad ? 'toast bad' : 'toast'}>{toast.text}</div>}</div>
       <div className="drop">Drop the image anywhere</div>
     </div>
@@ -40,7 +43,12 @@ function TopBar() {
   const pending = useStore(s => !!s.crop || s.straighten !== 0)
   return (
     <header>
-      <h1><a href="../" title="All tools">Tools</a> / Photo</h1>
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <a href="../" title="All tools"><img src="../icon.svg" alt="" width={24} height={24} /><span>Tools</span></a>
+        <ChevronRight size={14} /><a href="../#photo">Photo</a>
+        <ChevronRight size={14} /><h1>Photo editor</h1>
+      </nav>
+      <button className="icon find" onClick={openPalette} aria-label="Search tools" title={`Search tools (${cmdK})`}><Search size={17} /></button>
       <button className="btn quiet" onClick={choose} title={`Open (${mod}O)`}><FolderOpen size={17} /><span>Open</span></button>
       {open && (
         <>

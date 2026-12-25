@@ -1,10 +1,24 @@
 # Tools
 
-Small browser tools for everyday use. Each one lives in its own folder and is served at `https://polodev.github.io/tools/<folder>/`.
+A small set of everyday tools: photo, PDF, QR and barcode, text and developer. https://polodev.github.io/tools/
 
-**Add another tool:** create `<name>/index.html` with its own `src`, and add the name to the list in `vite.config.ts` and a link in the root `index.html`.
+Everything is client side. There is no server, and files never leave the device.
 
-## Photo
+## Add a tool
+
+1. Add an entry to `app/src/registry.ts` (name, category, one line about it, search words).
+2. Give it an icon in `app/src/icons.ts`.
+3. Write `app/src/tools/<id>.tsx` with a default exported component. Use the parts in `app/src/kit.tsx` (file drop, sliders, copy button, download).
+
+The URL, page title, favicon, sidebar, search, recent list and breadcrumb all come from the registry. Each tool is loaded only when it is opened.
+
+| Folder | What is in it |
+| --- | --- |
+| `app/src` | Home page, sidebar, search (Cmd K) and all tools except the photo editor |
+| `photo-editor` | The photo editor, a full screen app of its own |
+| `vite.config.ts` | Builds one page per tool from the registry |
+
+## Photo editor
 
 A quick photo and screenshot editor that runs in the browser: https://polodev.github.io/tools/photo-editor/
 
@@ -14,7 +28,7 @@ Paste, drop or open an image, edit it, then copy it back to the clipboard or dow
 - **Annotate:** arrow, line, box, circle, pen, highlighter, text (English and Bangla), numbered steps, blur / pixelate / solid cover, images on top
 - **Everywhere:** undo and redo, zoom, touch, keyboard shortcuts (hover a tool to see its key)
 
-## Develop
+### Develop
 
 ```sh
 npm install
@@ -24,7 +38,7 @@ npm run build
 
 Every push to `main` is deployed to GitHub Pages.
 
-## How it is put together
+### How it is put together
 
 React, TypeScript, Vite, [Fabric.js](https://fabricjs.com) for objects on the canvas, and a WebGL2 shader for color.
 
