@@ -1,5 +1,5 @@
 import { Pause, Play, RotateCcw, SkipForward } from 'lucide-react'
-import { Stage, useAwake, useKeys } from '../focus'
+import { MusicBox, Stage, useAwake, useKeys } from '../focus'
 import { Range, Seg, Tick, toast } from '../kit'
 import { PHASES, change, choose, clockText, history, reset, skip, toggle, usePomodoro, type Phase } from '../pomodoro'
 
@@ -44,8 +44,7 @@ export default function Pomodoro() {
         <Tick label="Start the next one by itself" checked={s.autoStart} onChange={autoStart => change({ autoStart })} />
         <Tick label="Chime at the end" checked={s.chime} onChange={v => change({ chime: v })} />
         <Tick label="Show a notification" checked={s.notify} onChange={notify} />
-        <Tick label="Soft rain sound while focusing" checked={s.sound} onChange={sound => change({ sound })} />
-        {s.sound && <Range label="Sound volume" value={s.volume} min={5} max={100} unit="%" onChange={volume => change({ volume })} />}
+        <MusicBox when="while focusing" />
       </div>
     </div>
   )

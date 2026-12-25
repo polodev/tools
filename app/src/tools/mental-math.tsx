@@ -1,8 +1,9 @@
 import { Pause, Play, RotateCcw, SkipForward } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { Stage, digits, latin, useAwake, useKeys } from '../focus'
+import { MusicBox, Stage, digits, latin, useAwake, useKeys } from '../focus'
 import { Pick, Range, Seg, useSaved } from '../kit'
 import { OPS, question, type Op, type Question } from '../math'
+import { useMusicWhile } from '../music'
 
 interface Done extends Question { given: string; ms: number }
 type Status = 'ready' | 'ask' | 'answer' | 'end'
@@ -34,6 +35,7 @@ export default function MentalMath() {
   useEffect(() => { if (status === 'ask' && typing) input.current?.focus() }, [status, n, typing])
   useEffect(() => { const hide = () => { if (document.hidden) setPaused(true) }; document.addEventListener('visibilitychange', hide); return () => document.removeEventListener('visibilitychange', hide) }, [])
   useAwake(on && !paused)
+  useMusicWhile(on && !paused)
   useKeys({ ' ': toggle, arrowright: () => { if (on && !typing) forward() }, escape: () => { if (on && !document.fullscreenElement) stop() } })
 
   const last = log.at(-1), good = log.filter(right).length, set = (p: Partial<typeof o>) => { if (status !== 'ready') stop(); setO({ ...o, ...p }) }
@@ -65,6 +67,7 @@ export default function MentalMath() {
         {!typing && <Range label="Time to think" value={o.seconds} min={1} max={15} unit=" sec" onChange={seconds => setO({ ...o, seconds })} />}
         <Pick label="How many sums" value={o.count} options={['10', '20', '50', '100', '200'].map(v => [v, v] as const)} onChange={count => set({ count })} />
         <Seg label="Digits style" value={o.bn} options={[['no', '123'], ['yes', '১২৩']]} onChange={bn => setO({ ...o, bn })} />
+        <MusicBox when="while it runs" />
       </div>
     </div>
   )

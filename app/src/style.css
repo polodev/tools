@@ -171,6 +171,7 @@ td:last-child { text-align: right; }
 .focus-stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; min-height: 480px; padding: 52px 20px 28px; background: var(--bar); border: 1px solid var(--line); border-radius: 14px; container-type: inline-size; }
 .focus-stage[data-full=true] { position: fixed; inset: 0; z-index: 50; border: 0; border-radius: 0; overflow-y: auto; justify-content: safe center; }
 .full { position: absolute; top: 10px; right: 10px; }
+.mute { right: 50px; }
 .stage-tools { justify-content: center; }
 .btn.big { min-height: 46px; padding: 0 20px; font-size: 16px; }
 .phases { display: flex; gap: 4px; } .phases button { padding: 7px 13px; border-radius: 8px; color: var(--soft); } .phases [aria-pressed=true] { background: var(--raise); color: var(--ink); font-weight: 600; opacity: 1; }
@@ -184,7 +185,7 @@ td:last-child { text-align: right; }
 @keyframes appear { from { opacity: 0; } }
 div.answer { min-height: 76px; font-size: 52px; line-height: 76px; font-weight: 600; color: var(--good); font-variant-numeric: tabular-nums; } div.answer[data-ok=false] { color: var(--accent-text); }
 input.answer:not([type=range]) { width: 230px; height: 76px; font-size: 42px; font-weight: 600; text-align: center; }
-.bar { position: absolute; top: 18px; left: 20px; right: 60px; height: 5px; border-radius: 3px; background: var(--raise); } .bar i { display: block; height: 100%; border-radius: 3px; background: #0f8a93; transition: width .2s; } .bar span { position: absolute; top: 9px; left: 0; font-size: 13.5px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.bar { position: absolute; top: 18px; left: 20px; right: 104px; height: 5px; border-radius: 3px; background: var(--raise); } .bar i { display: block; height: 100%; border-radius: 3px; background: #0f8a93; transition: width .2s; } .bar span { position: absolute; top: 9px; left: 0; font-size: 13.5px; color: var(--soft); font-variant-numeric: tabular-nums; }
 .end { width: min(340px, 100%); text-align: center; } .end table { margin-top: 14px; }
 @media (max-width: 860px) { .focus-stage { min-height: 410px; } .mini-timer span { display: none; } .find { min-width: 0; } }
 @media (prefers-reduced-motion: reduce) { .sum { animation: none; } }

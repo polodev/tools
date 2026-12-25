@@ -1,8 +1,9 @@
 import { Eye, Pause, Play, RotateCcw } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { Stage, digits, latin, useAwake, useKeys } from '../focus'
+import { MusicBox, Stage, digits, latin, useAwake, useKeys } from '../focus'
 import { Pick, Range, Seg, useSaved } from '../kit'
 import { series } from '../math'
+import { useMusicWhile } from '../music'
 
 type Status = 'ready' | 'run' | 'ask' | 'done'
 
@@ -27,6 +28,7 @@ export default function RunningTotal() {
   }, [on, i, paused, list])
   useEffect(() => { const hide = () => { if (document.hidden) setPaused(true) }; document.addEventListener('visibilitychange', hide); return () => document.removeEventListener('visibilitychange', hide) }, [])
   useAwake(on && !paused)
+  useMusicWhile(on && !paused)
   useKeys({ ' ': toggle, arrowright: () => { if (on) forward() }, escape: () => { if (on && !document.fullscreenElement) stop() } })
 
   const set = (p: Partial<typeof o>) => { if (status !== 'ready') stop(); setO({ ...o, ...p }) }
@@ -52,6 +54,7 @@ export default function RunningTotal() {
         <Pick label="How many numbers" value={o.count} options={['5', '10', '15', '20', '30', '50'].map(v => [v, v] as const)} onChange={count => set({ count })} />
         <Range label="Time for each number" value={o.seconds} min={1} max={15} unit=" sec" onChange={seconds => setO({ ...o, seconds })} />
         <Seg label="Digits style" value={o.bn} options={[['no', '123'], ['yes', '১২৩']]} onChange={bn => setO({ ...o, bn })} />
+        <MusicBox when="while it runs" />
         <p className="note">Space pauses, → shows the next number.</p>
       </div>
     </div>

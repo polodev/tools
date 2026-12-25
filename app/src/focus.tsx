@@ -1,9 +1,23 @@
 /** What the Focus tools share: the full screen stage, keyboard, screen wake lock and Bangla digits. */
-import { Maximize, Minimize } from 'lucide-react'
+import { Maximize, Minimize, Music, VolumeX } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Pick, Range, Tick } from './kit'
+import { PIECES, useMusic, type Choice } from './music'
+
+/** Music settings, shared by every Focus tool. */
+export function MusicBox({ when }: { when: string }) {
+  const m = useMusic()
+  return <>
+    <Tick label={`Music ${when}`} checked={m.on} onChange={on => useMusic.setState({ on })} />
+    {m.on && <>
+      <Pick label="Piece" value={m.choice} options={[['all', 'All, one after another'], ...Object.entries(PIECES), ['rain', 'Soft rain']] as [Choice, string][]} onChange={choice => useMusic.setState({ choice })} />
+      <Range label="Music volume" value={m.volume} min={5} max={100} unit="%" onChange={volume => useMusic.setState({ volume })} />
+    </>}
+  </>
+}
 
 export function Stage({ children, tools, label }: { children: ReactNode; tools?: ReactNode; label: string }) {
-  const ref = useRef<HTMLElement>(null), [full, setFull] = useState(false)
+  const ref = useRef<HTMLElement>(null), [full, setFull] = useState(false), music = useMusic(s => s.on)
   useEffect(() => {
     const change = () => { if (!document.fullscreenElement) setFull(false) }
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setFull(false) }
@@ -17,6 +31,7 @@ export function Stage({ children, tools, label }: { children: ReactNode; tools?:
   }
   return (
     <section ref={ref} className="focus-stage" data-full={full} aria-label={label}>
+      <button className="icon full mute" aria-pressed={music} onClick={() => useMusic.setState({ on: !music })} aria-label="Music" title={music ? 'Turn music off' : 'Turn music on'}>{music ? <Music size={18} /> : <VolumeX size={18} />}</button>
       <button className="icon full" onClick={flip} aria-label={full ? 'Exit full screen' : 'Full screen'} title={full ? 'Exit full screen' : 'Full screen'}>{full ? <Minimize size={18} /> : <Maximize size={18} />}</button>
       {children}
       {tools && <div className="row stage-tools">{tools}</div>}
