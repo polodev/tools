@@ -20,7 +20,7 @@ export const TOOLS: ToolInfo[] = [
   { id: 'photo-editor', category: 'photo', name: 'Photo editor', about: 'Crop, rotate, annotate or blur a photo, then copy or download it.', words: 'screenshot arrow resize filter paste image draw', ownPage: true },
   { id: 'image-compressor', category: 'photo', name: 'Compress & convert', about: 'Make images smaller, or under a set KB. JPG, PNG, WebP and iPhone HEIC.', words: 'image reduce size kb heic jpg png webp converter resize optimize' },
   { id: 'passport-photo', category: 'photo', name: 'Passport photo', about: 'Crop to passport, visa or job form size and print many on one sheet.', words: 'visa stamp size job application teletalk signature print' },
-  { id: 'image-to-text', category: 'photo', name: 'Image to text', about: 'Pull Bangla or English text out of a photo or screenshot.', words: 'ocr bangla scan extract copy' },
+  { id: 'image-to-text', category: 'photo', name: 'Image to text', about: 'Pull English text out of a photo or screenshot.', words: 'ocr english scan extract copy' },
 
   { id: 'pdf-organizer', category: 'pdf', name: 'Merge & split', about: 'Join PDFs, pull pages out, reorder, rotate or delete them.', words: 'pdf merge split combine extract delete rotate pages reorder join' },
   { id: 'pdf-compress', category: 'pdf', name: 'Compress PDF', about: 'Shrink a PDF so it fits an email or an upload limit.', words: 'pdf reduce size smaller kb mb' },
