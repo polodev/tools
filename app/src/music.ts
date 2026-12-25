@@ -32,23 +32,59 @@ export function useMusicWhile(yes: boolean) {
   useEffect(() => { wantMusic('page', yes); return () => wantMusic('page', false) }, [yes])
 }
 
+/** What is really coming out of the speaker, for the page to show. */
+export const useSound = create<{ now: string; blocked: boolean }>(() => ({ now: '', blocked: false }))
+const report = (now: string, blocked = false) => { const s = useSound.getState(); if (s.now !== now || s.blocked !== blocked) useSound.setState({ now, blocked }) }
+
 const player = new Audio()
 player.preload = 'none'
-let current: Piece | null = null
-function load(id: Piece) { current = id; player.src = `${BASE}music/${id}.m4a` }
+let current: Piece | null = null, heart = 0, seen = -1, stuck = 0
+function load(id: Piece, at = 0) {
+  current = id; seen = -1; stuck = 0
+  player.src = `${BASE}music/${id}.m4a`
+  if (at) player.currentTime = at
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: PIECES[id], artist: 'Focus music' })
+}
 const another = () => { const rest = IDS.filter(i => i !== current); return rest[Math.floor(Math.random() * rest.length)] }
 player.onended = () => { load(another()); update() }
+player.onplaying = () => report(current ? PIECES[current] : '')
+
+/** Media keys and headphone buttons switch the music setting; any other interruption is undone by the heartbeat. */
+if ('mediaSession' in navigator) {
+  navigator.mediaSession.setActionHandler('pause', () => useMusic.setState({ on: false }))
+  navigator.mediaSession.setActionHandler('play', () => useMusic.setState({ on: true }))
+}
 
 function update() {
   const { on, choice, volume } = useMusic.getState(), play = on && wanted.size > 0
   rain(play && choice === 'rain', volume)
+  if (play && !heart) heart = window.setInterval(beat, 1000)
+  if (!play) { clearInterval(heart); heart = 0; report('') }
   if (!play || choice === 'rain') return player.pause()
   if (choice === 'all' ? !current : current !== choice) load(choice === 'all' ? another() : choice)
   player.loop = choice !== 'all'
   player.volume = volume / 100
-  // After a reload browsers refuse sound until the first click or key.
-  if (player.paused) player.play().catch(e => { if (e.name === 'NotAllowedError') for (const t of ['pointerup', 'keyup']) addEventListener(t, update, { once: true }) })
+  start()
 }
+function start() {
+  if (!player.paused) return
+  // After a reload browsers refuse sound until the first click or key.
+  player.play().catch(e => { if (e.name === 'NotAllowedError') report('', true) })
+}
+/** Every second while music should play: start it again if something stopped it. */
+function beat() {
+  if (useMusic.getState().choice === 'rain') {
+    if (audio?.state === 'running') report('Soft rain')
+    else { report('', true); void audio?.resume() }
+    return
+  }
+  if (player.error) { load(current ?? another()); return start() }
+  if (player.paused) return start()
+  stuck = player.currentTime === seen ? stuck + 1 : 0
+  seen = player.currentTime
+  if (stuck >= 8) { load(current!, seen); start() }
+}
+for (const t of ['pointerup', 'keyup']) addEventListener(t, () => { if (heart) beat() })
 
 let audio: AudioContext | null = null, gain: GainNode | null = null
 /** Soft brown noise, made here, no file. */

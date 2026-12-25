@@ -2,17 +2,17 @@
 import { Maximize, Minimize, Music, VolumeX } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Pick, Range, Tick } from './kit'
-import { PIECES, useMusic, type Choice } from './music'
+import { PIECES, useMusic, useSound, type Choice } from './music'
 
 /** Music settings, shared by every Focus tool. */
 export function MusicBox({ when, playing }: { when: string; playing: boolean }) {
-  const m = useMusic()
+  const m = useMusic(), sound = useSound()
   return <>
     <Tick label={`Music ${when}`} checked={m.on} onChange={on => useMusic.setState({ on })} />
     {m.on && <>
       <Pick label="Piece" value={m.choice} options={[['all', 'All, one after another'], ...Object.entries(PIECES), ['rain', 'Soft rain']] as [Choice, string][]} onChange={choice => useMusic.setState({ choice })} />
       <Range label="Music volume" value={m.volume} min={5} max={100} unit="%" onChange={volume => useMusic.setState({ volume })} />
-      {!playing && <p className="note">Press Start to hear it.</p>}
+      <p className="note" role="status">{!playing ? 'Press Start to hear it.' : sound.blocked ? 'Your browser is holding the sound. Click anywhere to hear it.' : sound.now ? `Playing ${sound.now}` : 'Loading the music…'}</p>
     </>}
   </>
 }
