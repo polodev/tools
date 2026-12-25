@@ -1,8 +1,8 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// One entry per tool: photo/index.html is served at /tools/photo/.
-const tools = ['photo']
+// One entry per tool: photo-editor/index.html is served at /tools/photo-editor/.
+const tools = ['photo-editor']
 
 export default defineConfig({
   base: './',
