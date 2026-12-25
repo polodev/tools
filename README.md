@@ -2,7 +2,7 @@
 
 Small browser tools for everyday use. Each one lives in its own folder and is served at `https://polodev.github.io/tools/<folder>/`.
 
-**Add another tool:** create `<name>/index.html` with its own `src`, and add the name to the list in `vite.config.ts`.
+**Add another tool:** create `<name>/index.html` with its own `src`, and add the name to the list in `vite.config.ts` and a link in the root `index.html`.
 
 ## Photo
 

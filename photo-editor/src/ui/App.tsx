@@ -40,7 +40,7 @@ function TopBar() {
   const pending = useStore(s => !!s.crop || s.straighten !== 0)
   return (
     <header>
-      <h1>Photo</h1>
+      <h1><a href="../" title="All tools">Tools</a> / Photo</h1>
       <button className="btn quiet" onClick={choose} title={`Open (${mod}O)`}><FolderOpen size={17} /><span>Open</span></button>
       {open && (
         <>
