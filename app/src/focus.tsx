@@ -5,13 +5,14 @@ import { Pick, Range, Tick } from './kit'
 import { PIECES, useMusic, type Choice } from './music'
 
 /** Music settings, shared by every Focus tool. */
-export function MusicBox({ when }: { when: string }) {
+export function MusicBox({ when, playing }: { when: string; playing: boolean }) {
   const m = useMusic()
   return <>
     <Tick label={`Music ${when}`} checked={m.on} onChange={on => useMusic.setState({ on })} />
     {m.on && <>
       <Pick label="Piece" value={m.choice} options={[['all', 'All, one after another'], ...Object.entries(PIECES), ['rain', 'Soft rain']] as [Choice, string][]} onChange={choice => useMusic.setState({ choice })} />
       <Range label="Music volume" value={m.volume} min={5} max={100} unit="%" onChange={volume => useMusic.setState({ volume })} />
+      {!playing && <p className="note">Press Start to hear it.</p>}
     </>}
   </>
 }

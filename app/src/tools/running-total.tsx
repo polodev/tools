@@ -54,7 +54,7 @@ export default function RunningTotal() {
         <Pick label="How many numbers" value={o.count} options={['5', '10', '15', '20', '30', '50'].map(v => [v, v] as const)} onChange={count => set({ count })} />
         <Range label="Time for each number" value={o.seconds} min={1} max={15} unit=" sec" onChange={seconds => setO({ ...o, seconds })} />
         <Seg label="Digits style" value={o.bn} options={[['no', '123'], ['yes', '১২৩']]} onChange={bn => setO({ ...o, bn })} />
-        <MusicBox when="while it runs" />
+        <MusicBox when="while it runs" playing={on && !paused} />
         <p className="note">Space pauses, → shows the next number.</p>
       </div>
     </div>

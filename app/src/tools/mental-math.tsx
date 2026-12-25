@@ -67,7 +67,7 @@ export default function MentalMath() {
         {!typing && <Range label="Time to think" value={o.seconds} min={1} max={15} unit=" sec" onChange={seconds => setO({ ...o, seconds })} />}
         <Pick label="How many sums" value={o.count} options={['10', '20', '50', '100', '200'].map(v => [v, v] as const)} onChange={count => set({ count })} />
         <Seg label="Digits style" value={o.bn} options={[['no', '123'], ['yes', '১২৩']]} onChange={bn => setO({ ...o, bn })} />
-        <MusicBox when="while it runs" />
+        <MusicBox when="while it runs" playing={on && !paused} />
       </div>
     </div>
   )

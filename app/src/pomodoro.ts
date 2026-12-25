@@ -89,7 +89,7 @@ function run() {
     worker = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 250)'], { type: 'text/javascript' })))
     worker.onmessage = tick
   } else if (state.status !== 'running' && worker) { worker.terminate(); worker = null }
-  wantMusic('pomodoro', state.status === 'running' && state.phase === 'focus')
+  wantMusic('pomodoro', state.status === 'running')
   showTitle()
 }
 

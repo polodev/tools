@@ -44,7 +44,7 @@ export default function Pomodoro() {
         <Tick label="Start the next one by itself" checked={s.autoStart} onChange={autoStart => change({ autoStart })} />
         <Tick label="Chime at the end" checked={s.chime} onChange={v => change({ chime: v })} />
         <Tick label="Show a notification" checked={s.notify} onChange={notify} />
-        <MusicBox when="while focusing" />
+        <MusicBox when="while the timer runs" playing={running} />
       </div>
     </div>
   )
