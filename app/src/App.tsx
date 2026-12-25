@@ -2,6 +2,7 @@ import { ChevronRight, Menu, PanelLeft, Search } from 'lucide-react'
 import { Component, Suspense, lazy, useEffect, useState, type ComponentType, type MouseEvent, type ReactNode } from 'react'
 import { Toasts, useSaved } from './kit'
 import { Palette, Tile, cmdK, findTools, openPalette, recentTools, toolUrl, visited } from './nav'
+import { clockText, PHASES, setPageTitle, usePomodoro } from './pomodoro'
 import { CATEGORIES, TOOLS, category, type ToolInfo } from './registry'
 import { BASE, go, useRoute } from './router'
 
@@ -28,7 +29,7 @@ export function App() {
   useEffect(() => {
     setDrawer(false)
     if (tool) visited(tool.id)
-    document.title = tool ? `${tool.name} | Tools` : 'Tools'
+    setPageTitle(tool ? `${tool.name} | Tools` : 'Tools')
     document.querySelector('link[rel=icon]')?.setAttribute('href', `${BASE}${tool ? `${tool.id}/` : ''}icon.svg`)
   }, [tool, tab])
   useEffect(() => {
@@ -60,6 +61,7 @@ export function App() {
           <button className="icon wide-only" onClick={() => setSide(!side)} aria-label={side ? 'Hide sidebar' : 'Show sidebar'}><PanelLeft size={18} /></button>
           <button className="icon small-only" onClick={() => setDrawer(true)} aria-label="All tools"><Menu size={20} /></button>
           <button className="find" onClick={openPalette}><Search size={16} /><span>Search tools</span><kbd>{cmdK}</kbd></button>
+          {tool?.id !== 'pomodoro' && <RunningTimer />}
         </header>
         {tool ? <ToolPage tool={tool} key={tool.id} /> : <Home tab={tab} />}
       </div>
@@ -67,6 +69,13 @@ export function App() {
       <Toasts />
     </div>
   )
+}
+
+/** Keeps the Pomodoro in sight while other tools are open. */
+function RunningTimer() {
+  const { state, left } = usePomodoro()
+  if (state.status === 'ready') return null
+  return <Link to={`${BASE}pomodoro/`} className="mini-timer"><i data-phase={state.phase} />{clockText(left)}<span>{state.status === 'paused' ? 'Paused' : PHASES[state.phase]}</span></Link>
 }
 
 function Home({ tab }: { tab: string }) {

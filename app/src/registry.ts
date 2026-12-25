@@ -12,6 +12,7 @@ export const CATEGORIES: Category[] = [
   { id: 'pdf', name: 'PDF', color: '#1f5fbf' },
   { id: 'scan', name: 'QR & barcode', color: '#6d3fb0' },
   { id: 'text', name: 'Text', color: '#1a7a4c' },
+  { id: 'focus', name: 'Focus', color: '#0b6e75' },
   { id: 'everyday', name: 'Everyday', color: '#9a5b00' },
   { id: 'developer', name: 'Developer', color: '#42505c' },
 ]
@@ -34,6 +35,10 @@ export const TOOLS: ToolInfo[] = [
 
   { id: 'bijoy-unicode', category: 'text', name: 'Bijoy ↔ Unicode', about: 'Convert old Bijoy (SutonnyMJ) Bangla to Unicode and back.', words: 'bangla bengali sutonnymj avro converter ansi' },
   { id: 'word-counter', category: 'text', name: 'Word counter', about: 'Count words and characters, change case, tidy up spaces.', words: 'letter character case uppercase lowercase title count' },
+
+  { id: 'pomodoro', category: 'focus', name: 'Pomodoro', about: 'Work in focused 25 minute rounds with short breaks.', words: 'timer focus study break clock concentration' },
+  { id: 'mental-math', category: 'focus', name: 'Mental math', about: 'Quick sums in your head, one after another.', words: 'calculation arithmetic practice add subtract multiply divide brain focus' },
+  { id: 'running-total', category: 'focus', name: 'Running total', about: 'Numbers appear one by one. Keep adding them in your head.', words: 'cumulative sum memory concentration math brain focus' },
 
   { id: 'password-generator', category: 'everyday', name: 'Password generator', about: 'Strong random passwords, made on your device.', words: 'secure random pin' },
   { id: 'unit-converter', category: 'everyday', name: 'Unit converter', about: 'Length, weight, area and more, with katha, bigha and bhori.', words: 'land shotok decimal katha bigha acre bhori tola kg feet meter temperature' },

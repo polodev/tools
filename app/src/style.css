@@ -164,3 +164,31 @@ td:last-child { text-align: right; }
 .diff span { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; padding: 1px 8px 1px 0; }
 .diff [data-kind='-'] { background: light-dark(#fde8e4, #45211b); } .diff [data-kind='+'] { background: light-dark(#dff5e6, #173a26); }
 .diff mark { color: inherit; border-radius: 3px; } .diff [data-kind='-'] mark { background: light-dark(#f7b5a8, #8a3a2b); } .diff [data-kind='+'] mark { background: light-dark(#98dfb1, #24704a); }
+
+/* focus tools */
+.mini-timer { display: flex; align-items: center; gap: 8px; margin-left: auto; padding: 6px 12px; border-radius: 9px; background: var(--raise); text-decoration: none; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mini-timer span { font-weight: 400; color: var(--soft); } .mini-timer i { width: 9px; height: 9px; border-radius: 50%; background: #0f8a93; } .mini-timer i[data-phase=focus] { background: var(--accent); }
+.focus-stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; min-height: 480px; padding: 52px 20px 28px; background: var(--bar); border: 1px solid var(--line); border-radius: 14px; container-type: inline-size; }
+.focus-stage[data-full=true] { position: fixed; inset: 0; z-index: 50; border: 0; border-radius: 0; overflow-y: auto; justify-content: safe center; }
+.full { position: absolute; top: 10px; right: 10px; }
+.stage-tools { justify-content: center; }
+.btn.big { min-height: 46px; padding: 0 20px; font-size: 16px; }
+.phases { display: flex; gap: 4px; } .phases button { padding: 7px 13px; border-radius: 8px; color: var(--soft); } .phases [aria-pressed=true] { background: var(--raise); color: var(--ink); font-weight: 600; opacity: 1; }
+.ring { position: relative; width: min(330px, 78cqw); aspect-ratio: 1; display: grid; place-items: center; text-align: center; --c: #0f8a93; } .ring[data-phase=focus] { --c: var(--accent); }
+.focus-stage[data-full=true] .ring { width: min(56vh, 78vw); }
+.ring svg { position: absolute; inset: 0; rotate: -90deg; } .ring circle { fill: none; stroke: var(--raise); stroke-width: 9; } .ring .on { stroke: var(--c); stroke-linecap: round; }
+.ring > div { container-type: inline-size; width: 74%; } .ring time { display: block; font-size: 31cqw; line-height: 1.1; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .ring span { color: var(--soft); overflow-wrap: anywhere; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; text-align: center; font-size: 13px; color: var(--soft); } .week i { display: block; max-width: 34px; margin: 3px auto 5px; border-radius: 4px; background: var(--hover); } .week i[data-on=true] { background: #0f8a93; } .week b { color: var(--ink); }
+.stage-text { max-width: 26ch; text-align: center; font-size: 21px; color: var(--soft); }
+.sum { font-size: min(calc(150cqw / var(--n)), 190px); line-height: 1.15; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: center; animation: appear .15s; }
+@keyframes appear { from { opacity: 0; } }
+div.answer { min-height: 76px; font-size: 52px; line-height: 76px; font-weight: 600; color: var(--good); font-variant-numeric: tabular-nums; } div.answer[data-ok=false] { color: var(--accent-text); }
+input.answer:not([type=range]) { width: 230px; height: 76px; font-size: 42px; font-weight: 600; text-align: center; }
+.bar { position: absolute; top: 18px; left: 20px; right: 60px; height: 5px; border-radius: 3px; background: var(--raise); } .bar i { display: block; height: 100%; border-radius: 3px; background: #0f8a93; transition: width .2s; } .bar span { position: absolute; top: 9px; left: 0; font-size: 13.5px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.end { width: min(340px, 100%); text-align: center; } .end table { margin-top: 14px; }
+@media (max-width: 860px) { .focus-stage { min-height: 410px; } .mini-timer span { display: none; } .find { min-width: 0; } }
+@media (prefers-reduced-motion: reduce) { .sum { animation: none; } }
+
+/* Bangla digits only: the Mac system font cuts their tops flat, which looks like a clipping bug at this size. */
+@font-face { font-family: 'Bangla digits'; src: local('Kohinoor Bangla Semibold'), local('KohinoorBangla-Semibold'), local('Noto Sans Bengali Bold'); unicode-range: U+09E6-09EF; }
+.sum, .answer { font-family: 'Bangla digits', system-ui, -apple-system, 'Segoe UI', sans-serif; }

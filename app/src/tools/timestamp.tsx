@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { DateInput } from '../date'
 import { CopyButton, Input } from '../kit'
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -27,7 +28,7 @@ export default function Timestamp() {
       <div className="row"><span className="note">Now</span><b className="code" style={{ fontSize: 17 }}>{Math.floor(now / 1000)}</b><button className="btn" onClick={() => setText(String(Math.floor(Date.now() / 1000)))}>Use now</button></div>
       <div className="two">
         <Input label="Timestamp or date" className="code" value={text} spellCheck={false} onChange={e => setText(e.target.value)} />
-        <Input label="Or pick a date" type="datetime-local" step={1} value={d ? local(d) : ''} onChange={e => { const p = new Date(e.target.value); if (!isNaN(+p)) setText(String(Math.floor(+p / 1000))) }} />
+        <DateInput label="Or pick a date" time value={d ? local(d) : ''} onChange={v => { const p = new Date(v); if (!isNaN(+p)) setText(String(Math.floor(+p / 1000))) }} />
       </div>
       {rows ? <div className="box"><table><tbody>{rows.map(([k, v]) => <tr key={k}><td className="note">{k}</td><td style={{ textAlign: 'left' }}>{v}</td><td><CopyButton text={v} /></td></tr>)}</tbody></table></div> : <p className="bad-text">Enter a Unix timestamp such as 1767225600, or a date such as 2026-01-01.</p>}
     </div>

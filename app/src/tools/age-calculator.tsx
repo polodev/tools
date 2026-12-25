@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { CopyButton, Input, useSaved } from '../kit'
+import { DateInput } from '../date'
+import { CopyButton, useSaved } from '../kit'
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 const parse = (s: string) => { const m = s.match(/^(\d{4})-(\d\d)-(\d\d)$/); return m ? { y: +m[1], m: +m[2], d: +m[3] } : null }
@@ -36,7 +37,7 @@ export default function AgeCalculator() {
   }
   return (
     <div className="stack" style={{ maxWidth: 640 }}>
-      <div className="two"><Input label="Date of birth" type="date" value={born} onChange={e => setBorn(e.target.value)} /><Input label="Age on this date" type="date" value={on} onChange={e => setOn(e.target.value)} /></div>
+      <div className="two"><DateInput label="Date of birth" value={born} onChange={setBorn} max="today" /><DateInput label="Age on this date" value={on} onChange={setOn} /></div>
       {body}
     </div>
   )
